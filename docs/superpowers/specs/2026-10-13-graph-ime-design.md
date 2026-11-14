@@ -100,14 +100,26 @@ provider 返回坏数据时，会话丢掉这一条并记 limitation，不让整
 ## 仓库分层
 
 ```text
-src/domain/compositionGraph.ts   图的不变量
-src/domain/commit.ts             节点如何变成上屏载荷
-src/session/compositionSession.ts 编码、通道、生成和上屏
-src/session/projectLane.ts       当前通道的候选条
-tests/                           图和会话的行为
+src/domain/                         图的不变量和上屏载荷
+src/session/compositionSession.ts   编码、通道、生成和上屏
+src/providers/                      示例拼音、本地图形、场景和本地技能
+app/                                浏览器试用界面
+tests/                              图、会话和示例词表
 ```
 
-下一步才增加 `src/providers/librime.ts`。TSF 工程、候选窗和安装包放在以后的 `windows/`，它们依赖 Windows SDK，不进这次内核。
+浏览器界面用内置词表把五个场景跑通。Windows 上的正式文字引擎仍然是 librime。TSF 工程和安装包放在以后的 `windows/`，它们依赖 Windows SDK。
+
+## 可试用界面
+
+`npm run dev` 打开的页面是宿主，不是安装包。场景决定通道和技能：
+
+- 聊天保留文字、图形、生成。表情按文字上屏，贴纸按图片上屏。
+- 写文档保留润色、续写、翻译。
+- 搜资料只保留文字，并在本地计算四则表达式。
+- 写代码默认直接输入英文，生成通道只提供一句说明。
+- 普通窗口只有拼音。
+
+本地技能不上传编码。翻译词表没收录的句子会失败，不能上屏。贴纸先画成本地 SVG，再写入候选图。
 
 ## 后续阶段
 

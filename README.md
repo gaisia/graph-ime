@@ -1,8 +1,15 @@
 # graph-ime
 
-graph-ime 是一款面向 Windows 的输入法内核。候选状态是一张显式的图：文字、本地图形和按需生成挂在同一次编码上，按键解码不需要等待生成。
+graph-ime 是一款面向 Windows 的输入法。候选状态是一张显式的图：文字、本地图形和按需生成挂在同一次编码上，按键解码不需要等待生成。
 
-当前仓库实现的是这张图和会话，还没有注册成系统输入法。`npm test` 可以在 Windows 上用 Node.js 22 直接跑。
+可以先在浏览器里试用五个场景：聊天、写文档、搜资料、写代码、普通拼音。它还不是 Windows 安装包，也不会注册成系统输入法。使用前把系统输入法切到英文。
+
+```bash
+npm install
+npm run dev
+```
+
+然后打开 http://127.0.0.1:5173 。词表、计算、润色、翻译和贴纸都在本机完成，范围是内置示例。
 
 完整建议见 [设计说明](docs/superpowers/specs/2026-10-13-graph-ime-design.md)。
 
@@ -30,6 +37,7 @@ graph-ime 是一款面向 Windows 的输入法内核。候选状态是一张显�
 npm install
 npm test
 npm run typecheck
+npm run build
 ```
 
-系统级 TSF 前端、librime 适配器和安装包是后续阶段，需要 Windows SDK。
+系统级 TSF 前端、librime 适配器和安装包是后续阶段，需要 Windows SDK。浏览器里的 `app/` 是试用宿主，正式文字引擎仍会换到 librime。

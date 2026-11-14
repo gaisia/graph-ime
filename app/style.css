@@ -1,0 +1,157 @@
+:root {
+  color: #221f1b;
+  background: #d7d0c3;
+  font-family: "Segoe UI", "Microsoft YaHei", "WenQuanYi Micro Hei", "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button, input { font: inherit; }
+
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.top { margin-bottom: 18px; }
+
+.brand { display: flex; gap: 12px; align-items: center; }
+.mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #145c4a;
+  color: #fbfaf6;
+  font-weight: 700;
+}
+.brand h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: 0; }
+.brand p, .notice { margin: 0; color: #5e574e; font-size: 13px; }
+.notice { margin-top: 8px; }
+
+.workspace { display: grid; grid-template-columns: 180px 1fr; gap: 16px; }
+
+.scenes { display: flex; flex-direction: column; gap: 6px; }
+.scenes button, .samples button, .lane, .lang, .skill, .candidate {
+  border: 1px solid #c9c1b4;
+  background: #fbfaf6;
+  color: inherit;
+  cursor: pointer;
+}
+.scenes button {
+  text-align: left;
+  padding: 10px 12px;
+}
+.scenes button small { display: block; color: #6e675e; font-size: 12px; }
+.scenes button.active { background: #145c4a; color: #fbfaf6; border-color: #145c4a; }
+.scenes button.active small { color: #d5ebe4; }
+
+.sheet {
+  background: #fbfaf6;
+  border: 1px solid #cfc6b8;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+.sheet-head, .ime, .stage { padding: 16px 18px; }
+.sheet-head { border-bottom: 1px solid #e4ddd1; display: flex; justify-content: space-between; gap: 16px; }
+.sheet-head h2 { margin: 0 0 4px; font-size: 18px; }
+.sheet-head p { margin: 0; color: #6e675e; font-size: 14px; }
+.samples { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.samples span { color: #6e675e; font-size: 12px; }
+.samples button { padding: 4px 8px; font-size: 13px; }
+
+.stage { flex: 1; }
+
+.thread { display: flex; flex-direction: column; gap: 10px; min-height: 280px; }
+.bubble { max-width: 78%; padding: 10px 12px; }
+.bubble.them { background: #efeae1; align-self: flex-start; }
+.bubble.me { background: #e5f2ec; align-self: flex-end; }
+.bubble .sticker-card { margin-bottom: 6px; }
+.composer {
+  margin-top: 12px;
+  min-height: 44px;
+  border-top: 1px solid #e4ddd1;
+  padding-top: 10px;
+  color: #6e675e;
+}
+
+.paper, .query, .code {
+  white-space: pre-wrap;
+  min-height: 260px;
+}
+.paper { font-size: 17px; }
+.query {
+  border: 1px solid #c9c1b4;
+  padding: 12px;
+  font-size: 20px;
+  min-height: 64px;
+}
+.result { margin-top: 14px; color: #145c4a; }
+.code {
+  font-family: Consolas, "Cascadia Mono", "Microsoft YaHei", monospace;
+  background: #221f1b;
+  color: #f3efe6;
+  padding: 16px;
+  min-height: 280px;
+}
+.code .preedit { color: #9ddec8; }
+
+.preedit {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #145c4a;
+}
+
+.ime { border-top: 1px solid #e4ddd1; background: #fffefb; }
+.ime-row, .lanes, .candidates, .skills { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.preedit-line { min-height: 24px; margin-bottom: 8px; letter-spacing: 0.5px; }
+.lanes { margin-bottom: 10px; }
+.lane, .lang { padding: 4px 10px; }
+.lane.active, .lang.active { background: #145c4a; color: #fbfaf6; border-color: #145c4a; }
+.candidate {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 8px;
+  min-height: 38px;
+}
+.candidate.selected { border-color: #145c4a; background: #e5f2ec; }
+.candidate .index {
+  width: 18px;
+  text-align: center;
+  color: #6e675e;
+  font-size: 12px;
+}
+.sticker-card {
+  width: 148px;
+  min-height: 84px;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: #145c4a;
+  color: #fbfaf6;
+  border-radius: 12px;
+}
+.candidate .sticker-card { width: 88px; min-height: 48px; font-size: 14px; border-radius: 8px; }
+.emoji { font-size: 20px; }
+.detail { color: #6e675e; font-size: 12px; }
+.skill { padding: 6px 10px; background: #e5f2ec; border-color: #145c4a; }
+.skill:disabled { opacity: 0.45; cursor: default; }
+.help, .status { margin: 8px 0 0; color: #6e675e; font-size: 12px; }
+.status { min-height: 18px; }
+
+@media (max-width: 800px) {
+  .workspace, .sheet-head { display: block; }
+  .scenes { flex-direction: row; overflow-x: auto; margin-bottom: 12px; }
+  .scenes button { min-width: 108px; }
+  .sheet { min-height: 0; }
+}

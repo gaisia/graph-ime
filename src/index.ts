@@ -32,3 +32,10 @@ export type {
 export { CompositionSession } from "./session/compositionSession.js";
 export type { SessionDependencies } from "./session/compositionSession.js";
 export { projectLane } from "./session/projectLane.js";
+export { evaluateMath, withCalculator } from "./providers/calculator.js";
+export { createGraphicIndex } from "./providers/graphics.js";
+export { createPinyinProvider, normalizePinyin, suggestPinyin } from "./providers/pinyin.js";
+export { SCENARIOS, SKILL_LABEL, scenarioById } from "./providers/scenarios.js";
+export type { ScenarioId, ScenarioProfile } from "./providers/scenarios.js";
+export { makeSticker, runLocalSkill } from "./providers/skills.js";
+export type { LocalSkillResult } from "./providers/skills.js";
