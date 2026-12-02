@@ -1,5 +1,9 @@
 export type GenerationStatus = "queued" | "generating" | "ready" | "failed";
-export type GenerationSource = "cache_exact" | "cache_semantic" | "openai";
+export type GenerationSource =
+  | "cache_exact"
+  | "cache_semantic"
+  | "openai"
+  | "pollinations";
 
 export interface GenerateGifRequest {
   prompt: string;
@@ -37,9 +41,11 @@ export interface ImageGenerationOutput {
   revisedPrompt?: string;
 }
 
-export interface OpenAiImageClientLike {
+export interface ImageGenerationClientLike {
   generateImage(prompt: string, width: number, height: number): Promise<ImageGenerationOutput>;
 }
+
+export type OpenAiImageClientLike = ImageGenerationClientLike;
 
 export interface FrameComposerLike {
   buildFramePrompts(basePrompt: string, frameCount: number): string[];

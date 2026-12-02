@@ -14,9 +14,11 @@ import type {
 } from "../types/contracts.js";
 
 export interface GenerationGatewayOptions {
+  minFrames?: number;
   minPromptLength: number;
   maxFrames: number;
   semanticThreshold: number;
+  providerName?: "openai" | "pollinations";
 }
 
 export class GenerationGateway {
@@ -51,13 +53,14 @@ export class GenerationGateway {
   ): Promise<GenerateGifResult> {
     this.usageTracker.recordRequest();
     const req = toRequest(parsed, forceRegenerate);
+    const providerName = this.options.providerName ?? "openai";
     if (req.prompt.trim().length < this.options.minPromptLength) {
       this.usageTracker.recordFailedRequest();
       return {
         jobId: randomUUID(),
         previewImagePath: "",
         status: "failed",
-        source: "openai",
+        source: providerName,
         normalizedPrompt: parsed.normalizedPrompt,
         failureReason: `Prompt must be at least ${this.options.minPromptLength} characters.`,
       };
@@ -80,9 +83,10 @@ export class GenerationGateway {
     this.usageTracker.recordCloudCall();
     try {
       const frameCount = computeFrameCount(req.durationMs, req.fps, this.options.maxFrames);
+      const minFrames = this.options.minFrames ?? 2;
       const framePrompts = this.frameComposer.buildFramePrompts(
         buildPromptWithStyle(req.prompt, req.style),
-        frameCount,
+        Math.max(minFrames, frameCount),
       );
       const jobId = randomUUID();
       const preview = await this.openAiClient.generateImage(framePrompts[0], req.width, req.height);
@@ -122,7 +126,7 @@ export class GenerationGateway {
         previewImagePath: previewPath,
         gifPath,
         status: "ready",
-        source: "openai",
+        source: providerName,
         normalizedPrompt: parsed.normalizedPrompt,
       };
     } catch (error) {
@@ -131,7 +135,7 @@ export class GenerationGateway {
         jobId: randomUUID(),
         previewImagePath: "",
         status: "failed",
-        source: "openai",
+        source: providerName,
         normalizedPrompt: parsed.normalizedPrompt,
         failureReason: error instanceof Error ? error.message : "Unknown generation error",
       };
@@ -167,8 +171,8 @@ function toRequest(parsed: ParsedSlashPrompt, forceRegenerate: boolean): Generat
 }
 
 function computeFrameCount(durationMs: number, fps: number, maxFrames: number): number {
-  const rawFrames = Math.max(2, Math.round((durationMs / 1000) * fps));
-  return Math.max(2, Math.min(maxFrames, rawFrames));
+  const rawFrames = Math.max(1, Math.round((durationMs / 1000) * fps));
+  return Math.max(1, Math.min(maxFrames, rawFrames));
 }
 
 function buildPromptWithStyle(prompt: string, style?: string): string {

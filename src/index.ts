@@ -2,6 +2,8 @@ export * from "./core/cache/GifCacheStore.js";
 export * from "./core/config/RuntimeConfig.js";
 export * from "./core/generation/GenerationGateway.js";
 export * from "./core/generation/OpenAiImageClient.js";
+export * from "./core/generation/PollinationsImageClient.js";
+export * from "./core/generation/createImageClient.js";
 export * from "./core/gif/FrameComposer.js";
 export * from "./core/gif/GifEncoder.js";
 export * from "./core/metrics/UsageTracker.js";

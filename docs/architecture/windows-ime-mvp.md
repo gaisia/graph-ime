@@ -3,7 +3,7 @@
 ## 1. 目标范围
 - 平台：仅 Windows（首版）。
 - 触发方式：用户在输入法组合输入中输入 `/<提示词>`。
-- 生成方式：OpenAI 云端图像能力。
+- 生成方式：可插拔云端图像能力（优先 OpenAI；无 key 时回退到免 key 远程服务）。
 - 结果形态：候选窗先给首帧预览，再补全 GIF。
 
 ## 2. 输入与状态机
@@ -39,6 +39,11 @@
 ### 3.3 归一化与缓存键
 - 归一化：去首尾空白、压缩连续空格、统一全角/半角标点、转小写。
 - 缓存键：`normalizedPrompt + style + width + height + fps + durationMs`。
+
+### 3.4 供应商选择策略
+- `GIF_IME_IMAGE_PROVIDER=openai`：强制走 OpenAI（需要 `OPENAI_API_KEY`）。
+- `GIF_IME_IMAGE_PROVIDER=pollinations`：强制走免 key 远程服务。
+- `GIF_IME_IMAGE_PROVIDER=auto`（默认）：有 OpenAI key 用 OpenAI，否则自动回退免 key 远程服务。
 
 ## 4. 上屏策略
 - 富文本目标：优先通过剪贴板图像/文件方式插入 GIF。

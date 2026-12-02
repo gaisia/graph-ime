@@ -5,7 +5,7 @@ Windows 实时 GIF 输入法（MVP）代码仓，支持通过 `/<提示词>` 触
 ## 主要能力
 - `/提示词` 触发 GIF 模式（示例：`/猫咪跳舞 #anime 512x512 2s 6fps`）。
 - L1（内存）+ L2（磁盘）+ L3（语义近似）缓存优先命中。
-- OpenAI 图像生成（首帧 + 补帧）与 GIF 合成。
+- 图像生成后端自动选择：有 OpenAI key 走 OpenAI；无 key 默认走免 key 远程服务（Pollinations），再合成 GIF。
 - 插入策略：富文本优先插入 GIF，纯文本回退为链接或占位文本。
 
 ## 目录
@@ -20,11 +20,18 @@ npm install
 npm test
 ```
 
-## Demo（需配置 OpenAI Key）
+## Demo（自动后端）
 ```bash
 cp .env.example .env
-# 编辑 .env 填入 OPENAI_API_KEY
+# 可选：填入 OPENAI_API_KEY（填了优先用 OpenAI；不填默认走 Pollinations）
 npm run dev:demo
+```
+
+默认使用 `POLLINATIONS_MODEL=turbo`，如需调整可在 `.env` 中覆盖。
+
+自定义提示词（例如你要测的句子）：
+```bash
+GIF_IME_DEMO_PROMPT="/小猫跳到自行车后座上 #anime 512x512 1s 4fps" npm run dev:demo
 ```
 
 ## 免 Key 运行效果演示（Mock 实时流）
