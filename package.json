@@ -1,0 +1,34 @@
+{
+  "name": "graph-ime",
+  "version": "0.1.0",
+  "description": "Windows real-time GIF IME MVP with OpenAI cloud generation",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:demo": "tsx src/demo.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gaisia/graph-ime.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/gaisia/graph-ime/issues"
+  },
+  "homepage": "https://github.com/gaisia/graph-ime#readme",
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "openai": "^7.68.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
