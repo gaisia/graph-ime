@@ -26,3 +26,13 @@ cp .env.example .env
 # 编辑 .env 填入 OPENAI_API_KEY
 npm run dev:demo
 ```
+
+## 免 Key 运行效果演示（Mock 实时流）
+```bash
+npm run demo:mock
+```
+
+运行后会在 `/opt/cursor/artifacts/mock-ime-demo/` 生成：
+- `walkthrough.log`：完整运行过程日志。
+- `walkthrough_summary.json`：缓存命中与插入结果汇总。
+- `step*_*.gif`：演示产生的 GIF 文件。

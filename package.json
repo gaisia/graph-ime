@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "dev:demo": "tsx src/demo.ts"
+    "dev:demo": "tsx src/demo.ts",
+    "demo:mock": "tsx src/demo/mock-realtime-walkthrough.ts"
   },
   "repository": {
     "type": "git",

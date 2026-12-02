@@ -14,14 +14,22 @@ declare module "gifenc" {
     bytesView(): Uint8Array;
   }
 
-  export function GIFEncoder(): GifEncoderInstance;
-  export function quantize(
+  function GIFEncoder(): GifEncoderInstance;
+  function quantize(
     rgba: Uint8Array,
     maxColors?: number,
   ): number[][];
-  export function applyPalette(
+  function applyPalette(
     rgba: Uint8Array,
     palette: number[][],
     format?: "rgb565",
   ): Uint8Array;
+
+  const gifencModule: {
+    GIFEncoder: typeof GIFEncoder;
+    quantize: typeof quantize;
+    applyPalette: typeof applyPalette;
+  };
+
+  export default gifencModule;
 }

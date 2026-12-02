@@ -1,4 +1,4 @@
-import { GIFEncoder, applyPalette, quantize } from "gifenc";
+import { GIFEncoder, applyPalette, quantize } from "gifenc/dist/gifenc.esm.js";
 import { PNG } from "pngjs";
 import type { GifEncoderLike } from "../types/contracts.js";
 
